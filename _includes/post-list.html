@@ -1,0 +1,22 @@
+{% comment %}
+  글 목록을 연도별로 묶어 보여준다.
+  사용법: {% include post-list.html posts=site.posts %}
+{% endcomment %}
+{% assign byYear = include.posts | group_by_exp: "post", "post.date | date: '%Y'" %}
+{% for y in byYear %}
+<div class="year-block">
+  <div class="year">{{ y.name }}</div>
+  <ul class="posts">
+    {% for post in y.items %}
+    <li data-tags="{{ post.tags | join: ' ' }}">
+      <a href="{{ post.url | relative_url }}">
+        <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%m.%d' }}</time>
+        <span class="t">{{ post.title }}</span>
+        <span class="tag">{% for t in post.tags %}#{{ t }} {% endfor %}</span>
+        <span class="arr" aria-hidden="true">→</span>
+      </a>
+    </li>
+    {% endfor %}
+  </ul>
+</div>
+{% endfor %}

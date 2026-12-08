@@ -1,0 +1,68 @@
+---
+layout: default
+---
+<!-- ═════════ Welcome ═════════ -->
+<div class="hero">
+  {% include avatar.html %}
+  <div>
+    <h1 class="hello">Welcome!<span class="cursor" aria-hidden="true"></span></h1>
+    <!-- 소개 글: 아래 문단을 수정한다 -->
+    <p>안녕하세요, <b>{{ site.author.name }}</b>입니다. 소개 내용을 작성해주세요.</p>
+    <p>이 사이트에는 제가 만든 것들(<a href="{{ '/projects/' | relative_url }}">Projects</a>)과 만들면서 배운 것들(<a href="{{ '/blog/' | relative_url }}">Blog</a>)을 모아 둡니다.</p>
+    <div class="meta">
+      <span><b>now</b> → {{ site.profile.now }}</span>
+      <span><b>stack</b> → {{ site.profile.stack }}</span>
+      <span><b>loc</b> → {{ site.profile.location }}</span>
+    </div>
+  </div>
+</div>
+
+<!-- ═════════ Projects ═════════ -->
+<section id="projects">
+  <h2 class="sec-title">Projects</h2>
+  <p class="sec-lead">직접 만든 것들. 카드를 누르면 프로젝트 페이지로 이동합니다.</p>
+  {% assign featured = site.projects | where: "featured", true | sort: "order", "last" %}
+  {% include project-groups.html projects=featured gl=3 hl=4 %}
+  {% assign active = site.projects | where_exp: "p", "p.archive != true" %}
+  <a class="more" href="{{ '/projects/' | relative_url }}">전체 프로젝트 보기 ({{ active.size }}) →</a>
+</section>
+
+<!-- ═════════ Blog ═════════ -->
+<section id="blog">
+  <h2 class="sec-title">Blog</h2>
+  <p class="prompt"><b>ls -lt ~/blog | head</b></p>
+  {% assign recent = site.posts | slice: 0, 7 %}
+  {% include post-list.html posts=recent %}
+  <a class="more" href="{{ '/blog/' | relative_url }}">전체 글 보기 ({{ site.posts.size }}) →</a>
+</section>
+
+<!-- ═════════ Contact ═════════ -->
+<section id="contact">
+  <h2 class="sec-title">Contact</h2>
+  <div class="window">
+    <div class="titlebar"><span class="box"></span><span class="name">contact.txt</span></div>
+    <div class="inner">
+      <p>내용을 작성해주세요.</p>
+      <div class="btns">
+        {% if site.author.email and site.author.email != "" %}<a class="btn primary" href="mailto:{{ site.author.email }}">✉ Email</a>{% endif %}
+        {% if site.author.github and site.author.github != "" %}<a class="btn" href="https://github.com/{{ site.author.github }}" target="_blank" rel="noopener">GitHub</a>{% endif %}
+        {% if site.author.linkedin and site.author.linkedin != "" %}<a class="btn" href="{{ site.author.linkedin }}" target="_blank" rel="noopener">LinkedIn</a>{% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════ Archive ═════════ -->
+{% assign archived = site.projects | where: "archive", true | sort: "year" | reverse %}
+{% if archived.size > 0 %}
+<section id="archive">
+  <details class="archive">
+    <summary>Archive <small>— 오래됐거나 작은 작업들</small></summary>
+    <ul class="archive-list">
+      {% for p in archived %}
+      <li><a href="{{ p.url | relative_url }}">{{ p.title }}</a><span>{{ p.year }}{% if p.tags.size > 0 %} · {{ p.tags | join: ', ' }}{% endif %}</span></li>
+      {% endfor %}
+    </ul>
+  </details>
+</section>
+{% endif %}

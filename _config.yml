@@ -1,0 +1,61 @@
+# ─────────────────────────────────────────────
+# 사이트 기본 정보
+# ─────────────────────────────────────────────
+title: whattheyeb
+description: 사이트 설명을 작성해주세요
+url: "https://whattheyeb.github.io"
+baseurl: ""
+lang: ko
+timezone: Asia/Seoul
+
+# 메뉴바 위에 흐르는 공지 문구. 빈 문자열("")로 두면 숨겨진다.
+ticker: "★ 공지 내용을 작성해주세요 ★"
+
+# 연락처. 값을 비워 두면 Contact 섹션에서 해당 버튼이 숨겨진다.
+author:
+  name: 이름
+  email: ""          # 예: you@example.com
+  github: whattheyeb # GitHub 사용자 이름
+  linkedin: ""       # 예: https://www.linkedin.com/in/아이디
+
+# 홈 화면 Welcome 아래 한 줄 정보
+profile:
+  now: 지금 하고 있는 일을 작성해주세요
+  stack: 기술 스택을 작성해주세요
+  location: 지역을 작성해주세요
+
+# ─────────────────────────────────────────────
+# 글(_posts)과 프로젝트(_projects)
+# ─────────────────────────────────────────────
+permalink: /blog/:year/:month/:day/:title/
+
+collections:
+  projects:
+    output: true
+    permalink: /projects/:name/
+
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+  - scope:
+      path: ""
+      type: projects
+    values:
+      layout: project
+
+markdown: kramdown
+kramdown:
+  input: GFM
+  syntax_highlighter: rouge
+highlighter: rouge
+
+exclude:
+  - Artifacts/
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor/
+  - .bundle/

@@ -1,0 +1,12 @@
+{% comment %}
+  프로젝트를 front matter의 group 값으로 묶어 카드 그리드를 만든다.
+  사용법: {% include project-groups.html projects=list gl=3 hl=4 %}
+  gl: 그룹 제목의 heading 레벨, hl: 카드 제목의 heading 레벨
+{% endcomment %}
+{% assign groups = include.projects | group_by: "group" %}
+{% for g in groups %}
+  {% if g.name != "" %}<h{{ include.gl }} class="group">{{ g.name }}</h{{ include.gl }}>{% endif %}
+  <div class="grid">
+    {% for p in g.items %}{% include project-card.html project=p hl=include.hl %}{% endfor %}
+  </div>
+{% endfor %}

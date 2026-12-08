@@ -1,0 +1,38 @@
+---
+layout: default
+---
+<article class="article">
+  <p class="back"><a href="{{ '/projects/' | relative_url }}">← Projects</a></p>
+
+  <div class="window project-head">
+    <div class="titlebar"><span class="box"></span><span class="name">{{ page.window | default: page.slug }}</span></div>
+    {% if page.thumb %}
+    <div class="thumb wide has-img"><img src="{{ page.thumb | relative_url }}" alt=""></div>
+    {% else %}
+    <div class="thumb wide pat-{{ page.pattern | default: 'dots' }}"><span>{{ page.icon | default: '[ ]' | escape }}</span></div>
+    {% endif %}
+    <div class="inner">
+      <h1 class="article-title">{{ page.title }}{% if page.new %}<span class="new">NEW!</span>{% endif %}</h1>
+      <p class="summary">{{ page.summary }}</p>
+      <p class="article-meta">
+        {% if page.year %}<span>{{ page.year }}</span>{% endif %}
+        {% if page.group %}<span>{{ page.group }}</span>{% endif %}
+      </p>
+      {% if page.tags and page.tags.size > 0 %}
+      <div class="tags">{% for t in page.tags %}<span>{{ t }}</span>{% endfor %}</div>
+      {% endif %}
+      {% assign hasDemo = false %}{% if page.demo and page.demo != "" %}{% assign hasDemo = true %}{% endif %}
+      {% assign hasRepo = false %}{% if page.repo and page.repo != "" %}{% assign hasRepo = true %}{% endif %}
+      {% if hasDemo or hasRepo %}
+      <div class="btns">
+        {% if hasDemo %}<a class="btn primary" href="{{ page.demo }}" target="_blank" rel="noopener">▶ Demo</a>{% endif %}
+        {% if hasRepo %}<a class="btn" href="{{ page.repo }}" target="_blank" rel="noopener">Source</a>{% endif %}
+      </div>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="prose">
+    {{ content }}
+  </div>
+</article>

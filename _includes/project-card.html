@@ -1,0 +1,21 @@
+{% comment %}
+  사용법: {% include project-card.html project=p hl=4 %}
+  hl: 카드 제목의 heading 레벨 (기본 4)
+{% endcomment %}
+{% assign p = include.project %}
+{% assign hl = include.hl | default: 4 %}
+<a class="card" href="{{ p.url | relative_url }}">
+  <div class="titlebar"><span class="box"></span><span class="name">{{ p.window | default: p.slug }}</span></div>
+  {% if p.thumb %}
+  <div class="thumb has-img"><img src="{{ p.thumb | relative_url }}" alt="" loading="lazy"></div>
+  {% else %}
+  <div class="thumb pat-{{ p.pattern | default: 'dots' }}"><span>{{ p.icon | default: '[ ]' | escape }}</span></div>
+  {% endif %}
+  <div class="body">
+    <h{{ hl }} class="ct">{{ p.title }}{% if p.new %}<span class="new">NEW!</span>{% endif %}</h{{ hl }}>
+    <p>{{ p.summary }}</p>
+    {% if p.tags and p.tags.size > 0 %}
+    <div class="tags">{% for t in p.tags %}<span>{{ t }}</span>{% endfor %}</div>
+    {% endif %}
+  </div>
+</a>

@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="{{ site.lang | default: 'ko' }}">
+<head>
+{% include head.html %}
+</head>
+<body>
+
+{% if site.ticker and site.ticker != "" %}
+<div class="ticker"><span>{{ site.ticker }}</span></div>
+{% endif %}
+
+{% include menubar.html %}
+
+<main class="wrap" id="top">
+{{ content }}
+</main>
+
+{% include footer.html %}
+
+<script src="{{ '/assets/js/main.js' | relative_url }}"></script>
+</body>
+</html>

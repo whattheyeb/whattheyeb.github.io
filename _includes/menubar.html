@@ -1,0 +1,12 @@
+<header class="menubar">
+  <div class="wrap">
+    <a class="logo" href="{{ '/' | relative_url }}"><i></i>{{ site.title }}</a>
+    <nav aria-label="주 메뉴">
+      <a href="{{ '/projects/' | relative_url }}"{% if page.url contains '/projects/' %} aria-current="page"{% endif %}>Projects</a>
+      <a href="{{ '/blog/' | relative_url }}"{% if page.url contains '/blog/' %} aria-current="page"{% endif %}>Blog</a>
+      <a href="{{ '/#contact' | relative_url }}">Contact</a>
+    </nav>
+    <span class="spacer"></span>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="다크 모드 전환">◐ <span class="txt">DARK</span></button>
+  </div>
+</header>
